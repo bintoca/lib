@@ -3,6 +3,7 @@
         "bintoca",
         "datagrams",
         "dbuf",
+        "QPACK",
         "varint",
         "varints"
     ]

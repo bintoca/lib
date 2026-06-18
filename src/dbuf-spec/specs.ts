@@ -1126,5 +1126,37 @@ export const protocolDesign: Doc = {
                 ]
             ]
         },
+        {
+            title: 'Framing', heading: 2, id: [], paragraphs: [
+                ['DBUF encoding is length prefixed so the protocol can be constructed with pure DBUF items without an additional framing layer. Extensibility is provided by registry symbols rather than frame types.']
+            ]
+        },
+        {
+            title: 'Header Store', heading: 2, id: [], paragraphs: [
+                ['Header compression is achieved with a simple dictionary where each dictionary entry can represent more that multiple headers.'],
+                ['Simpler to implement than HTTP3 QPACK with competitive compression ratios for most common scenarios.'],
+                ['Direct integration with authentication, the most common reuse of header data is expected to be authentication. Headers formatted as DBUF items are straightforward to consume in digital signature schemes.'],
+            ]
+        },
+        {
+            title: 'Addressing', heading: 2, id: [], paragraphs: [
+                ['DBUF addresses are just arrays of DBUF items. Registry symbols provide standardized elements within the array.'],
+                ['In contrast to URLs, they don\'t need one defacto text representation, any way of conveying the DBUF basic data types can be used in user interfaces.']
+            ]
+        },
+        {
+            title: 'Errors', heading: 2, id: [], paragraphs: [
+                ['Standard errors can be established with registry symbols.'],
+                ['For errors that happen mid-stream, transmitting the error on a different stream, helps make an additional framing layer not necessary.']
+            ]
+        },
+        {
+            title: 'Authentication', heading: 2, id: [], paragraphs: [
+                ['No shared secrets, digital signature based.'],
+                ['TLS Exporters avoid additional round trip to get a nonce, and avoids tokens that can be used outside the current connection.'],
+                ['Public keys stored on identity setup, referred to by short id, not transferred in authentication. Likely a needed space savings for larger key sizes of post-quantum algorithms.'],
+                ['Recovery mechanism for an identity with multiple authentication keys not specified yet but being worked on.']
+            ]
+        },
     ]
 }
