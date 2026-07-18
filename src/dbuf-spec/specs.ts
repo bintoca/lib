@@ -814,11 +814,6 @@ export const registry: { [key: string]: { paragraphs: Paragraph[], parseRules?: 
             ['Used for describing a resolvable reference.'],
         ],
     },
-    [r.operation]: {
-        paragraphs: [
-            ['Used for specifying an operation in a request'],
-        ],
-    },
     [r.data_error]: {
         paragraphs: [
             ['Symbol for validation errors in input data.'],

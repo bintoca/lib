@@ -37,10 +37,9 @@ export const r = {
     epoch_seconds_continuous: 32,
     unit: 33,
     reference: 34,
-    operation: 35,
-    authority_marker: 36,
-    host: 37,
-    header_store: 38,
+    authority_marker: 35,
+    host: 36,
+    header_store: 37,
 
     integer_signed: 50,
     IEEE_754_binary16: 51,
