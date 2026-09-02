@@ -45,8 +45,9 @@ export const r = {
     IEEE_754_binary16: 51,
     IEEE_754_binary32: 52,
     IEEE_754_binary64: 53,
+    exponent_base2: 54,
+    sign: 55,
 
-    exponent_base2: 90,
     error: 91,
     text: 92,
     bytes: 93,
@@ -55,7 +56,6 @@ export const r = {
     error_internal: 95,
     incomplete_stream: 96,
 
-    sign: 97,
     denominator: 98,
     complex_i: 99,
     quaternion_j: 100,

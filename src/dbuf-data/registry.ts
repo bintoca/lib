@@ -53,8 +53,9 @@ export const enum r {
     IEEE_754_binary32,
     IEEE_754_binary64,
 
-    exponent_base2 = 90,
-    error,
+    exponent_base2 = 54,
+    sign,
+    error = 91,
     text,
     bytes,
     registry,
@@ -62,8 +63,8 @@ export const enum r {
     error_internal,
     incomplete_stream,
 
-    sign,
-    denominator,
+    
+    denominator = 98,
     complex_i,
     quaternion_j,
     quaternion_k,

@@ -105,8 +105,7 @@ export const refineObject = (ob: UnpackType[], tempDV: DataView, stack: RefineSt
             return tempDV.getFloat64(0)
         }
         else if (k === sym_exponent_base2 && isUnsignedInt(v)) {
-            let n = BigInt(1023 - 2) << 52n
-            n = n | (BigInt(v[valSymbol]) << BigInt(52 - v[bitSizeSymbol]))
+            let n = BigInt(v[valSymbol] + 1023 - 7) << 52n
             tempDV.setBigUint64(0, n)
             return tempDV.getFloat64(0)
         }

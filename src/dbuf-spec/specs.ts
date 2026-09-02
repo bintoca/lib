@@ -436,11 +436,11 @@ export const registry: { [key: string]: { paragraphs: Paragraph[], parseRules?: 
     [r.exponent_base2]: {
         paragraphs: [
             ['Used for the exponent of binary floating point numbers with arbitrary range and precision.'],
-            ['If used as the only key in a map, or structured in a map only with ', { rid: r.sign }, ' the value is interpreted with a base2 exponent of -2'],
-            ['If structured in a map with ', { rid: r.value }, ' the value is the base2 exponent offset by 7'],
+            ['If structured in a map the value is the base2 exponent offset by 7, meaning a raw value of 2 means an exponent of -5.'],
+            ['If used as the only key in a map, or structured in a map only with ', { rid: r.sign }, ' the mantissa bits are assumed to be zero.'],
         ],
         examples: [
-            { description: 'Binary floating point with value 0.375 with single key', dbuf: root(type_map(r.exponent_base2, parse_bit_size(5)), map(bit_val(0b10000, 5))), unpack: 0.375 },
+            { description: 'Binary floating point with value 0.125 with single key', dbuf: root(type_map(r.exponent_base2, parse_bit_size(5)), map(bit_val(0b100, 5))), unpack: 0.125 },
             { description: 'Binary floating point with value 2.125 with two keys', dbuf: root(type_map(r.exponent_base2, r.value, r.parse_varint, parse_bit_size(5)), map(8, bit_val(0b00010, 5))), unpack: 2.125 }
         ]
     },
