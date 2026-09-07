@@ -47,6 +47,7 @@ export const r = {
     IEEE_754_binary64: 53,
     exponent_base2: 54,
     sign: 55,
+    negative: 56,
 
     error: 91,
     text: 92,

@@ -21,6 +21,7 @@ const sym_delta = getRegistrySymbol(r.delta)
 const sym_delta_double = getRegistrySymbol(r.delta_double)
 const sym_offset_add = getRegistrySymbol(r.offset_add)
 const sym_sign = getRegistrySymbol(r.sign)
+const sym_negative = getRegistrySymbol(r.negative)
 const sym_instant = getRegistrySymbol(r.instant)
 const sym_year = getRegistrySymbol(r.year)
 const sym_month = getRegistrySymbol(r.month)
@@ -87,6 +88,12 @@ export const refineObject = (ob: UnpackType[], tempDV: DataView, stack: RefineSt
             else {
                 const x1 = 1n << BigInt(v[bitSizeSymbol] - 1)
                 return (va >> BigInt(v[bitSizeSymbol] - 1)) ? (-x1 + (x1 - 1n & va)) : va
+            }
+        }
+        else if (k === sym_negative && isUnsignedInt(v)) {
+            const va = getUnsignedIntVal(v)
+            if (typeof va == 'number' && v[bitSizeSymbol] < 32) {
+                return (0xFFFFFFFF << v[bitSizeSymbol]) | va
             }
         }
         else if (k === sym_registry && isUnsignedInt(v)) {

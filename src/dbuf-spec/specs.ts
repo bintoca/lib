@@ -340,6 +340,20 @@ export const registry: { [key: string]: { paragraphs: Paragraph[], parseRules?: 
             { description: 'Integer with value -3 little endian', dbuf: root(type_map(r.integer_signed, parse_bit_size(12)), map(bit_val(0x0FFD, 12)), true), unpack: -3 },
         ]
     },
+    [r.negative]: {
+        paragraphs: [
+            ['Classifies a number as a negative integer.'],
+            ['Used in a map with one key and a value type of ', { rid: r.parse_varint }, ' or ', { rid: r.parse_bit_size }],
+            ['The bits of the value are interpreted as two\'s complement format, where leading ones bits have been omitted.'],
+            ['The S-expression examples show the unsigned value.']
+        ],
+        examples: [
+            { description: 'Integer with value -2', dbuf: root(type_map(r.negative, r.parse_varint), map(6)), unpack: -2 },
+            { description: 'Integer with value -3', dbuf: root(type_map(r.negative, parse_bit_size(2)), map(bit_val(1, 2))), unpack: -3 },
+            { description: 'Integer with value -2 little endian', dbuf: root(type_map(r.negative, r.parse_varint), map(6), true), unpack: -2 },
+            { description: 'Integer with value -3 little endian', dbuf: root(type_map(r.negative, parse_bit_size(2)), map(bit_val(1, 2)), true), unpack: -3 },
+        ]
+    },
     [r.IEEE_754_binary16]: {
         paragraphs: [
             ['Classifies a number as floating point with IEEE 754 binary16 format.'],

@@ -55,6 +55,7 @@ export const enum r {
 
     exponent_base2 = 54,
     sign,
+    negative,
     error = 91,
     text,
     bytes,

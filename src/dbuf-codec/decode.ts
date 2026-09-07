@@ -108,8 +108,8 @@ export const readBits32 = (s: DecoderState, size: number): number => {
                 s.partialBlockRemaining += 8
             }
             else {
-                const xshift = 32 - sizeLeft
-                r = s.partialBlock | (((x << xshift) >>> xshift) << s.partialBlockRemaining)
+                const xsh = 32 - sizeLeft
+                r = s.partialBlock | (((x << xsh) >>> xsh) << s.partialBlockRemaining)
                 s.partialBlockRemaining = 8 - sizeLeft
                 s.partialBlock = x >>> sizeLeft
                 sizeLeft = 0
