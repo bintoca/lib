@@ -478,8 +478,7 @@ export const parseCore = (st: ParseState) => {
                     break
                 }
                 case NodeType.type_array_bit:
-                case NodeType.type_array_chunk:
-                case NodeType.parse_span: {
+                case NodeType.type_array_chunk: {
                     top.bitSize = s + 1
                     break
                 }
